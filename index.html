@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Bento Grid</title>
+    <style>
+     * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f4f5;
+    color: #18181b;
+    padding: 2rem;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.bento-item {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.hero {
+    grid-column: span 2;
+    grid-row: span 2;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+}
+   /* Paste the CSS below here */
+    </style>
+</head>
+<body>
+    <div class="bento-grid">
+        <header class="bento-item hero">
+            <h1>Creative Portfolio</h1>
+            <p>Welcome to my modern showcase.</p>
+        </header>
+        <div class="bento-item spotlight">
+            <h2>Featured Work</h2>
+        </div>
+        <div class="bento-item bio">
+            <h2>About</h2>
+            <p>Crafting digital experiences.</p>
+        </div>
+        <div class="bento-item contact">
+            <h2>Get in Touch</h2>
+        </div>
+    </div>
+</body>
+</html>

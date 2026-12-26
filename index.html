@@ -1,63 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Creative Bento Grid</title>
-    <style>
-     * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: #f4f4f5;
-    color: #18181b;
-    padding: 2rem;
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f3f3;
+      color: #111;
+      padding: 28px;
+    }
 
-.bento-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    max-width: 1200px;
-    margin: 0 auto;
-}
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
-.bento-item {
-    background: #ffffff;
-    padding: 2rem;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-}
+    .hero {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border-radius: 16px;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px;
+      color: #fff;
+    }
 
-.hero {
-    grid-column: span 2;
-    grid-row: span 2;
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
-    color: #ffffff;
-}
-   /* Paste the CSS below here */
-    </style>
+    .hero h1 { font-size: 36px; margin-bottom: 6px; }
+    .hero p { font-size: 16px; }
+
+    .featured {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .featured h2 {
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    /* Project tile */
+    .project-tile {
+      border: 1px solid #e4e4e7;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8f8fa;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      outline: none;
+    }
+
+    .project-tile:last-child { margin-bottom: 0; }
+
+    .project-tile:hover,
+    .project-tile:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .project-tile:focus-visible {
+      box-shadow: 0 0 0 3px #7c3aed, 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Preview wrapper clips the zoom to the rounded corners */
+    .preview {
+      height: 150px;
+      overflow: hidden;
+      background: #e3e3e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #71717a;
+      font-weight: bold;
+      transition: transform 0.4s ease;
+    }
+
+    .project-tile:hover .preview-placeholder,
+    .project-tile:focus-visible .preview-placeholder {
+      transform: scale(1.06);
+    }
+
+    .tile-info {
+      padding: 14px 16px;
+    }
+
+    .tile-info h3 { font-size: 16px; margin-bottom: 4px; }
+    .tile-info p { font-size: 14px; color: #52525b; }
+
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+      transform: scale(0.92);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.open .modal {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: #f0f0f3;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .modal-close:hover { background: #e2e2e7; }
+    .modal-close:focus-visible { outline: 3px solid #7c3aed; outline-offset: 2px; }
+
+    .modal h2 { font-size: 26px; margin-bottom: 8px; padding-right: 40px; }
+
+    .modal-meta {
+      font-size: 14px;
+      color: #52525b;
+      margin-bottom: 20px;
+    }
+
+    .modal-meta span { display: block; margin-bottom: 4px; }
+
+    .modal h4 {
+      font-size: 15px;
+      margin: 18px 0 6px;
+      color: #4f46e5;
+    }
+
+    .modal p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #27272a;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero { min-height: 320px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="bento-grid">
-        <header class="bento-item hero">
-            <h1>Creative Portfolio</h1>
-            <p>Welcome to my modern showcase.</p>
-        </header>
-        <div class="bento-item spotlight">
-            <h2>Featured Work</h2>
+
+  <div class="layout">
+    <section class="hero">
+      <h1>Creative Portfolio</h1>
+      <p>Welcome to my modern showcase.</p>
+    </section>
+
+    <section class="featured">
+      <h2>Featured Work</h2>
+
+      <article class="project-tile" data-project="ecommerce" tabindex="0" role="button">
+        <div class="preview">
+          <div class="preview-placeholder">Project Preview 1</div>
         </div>
-        <div class="bento-item bio">
-            <h2>About</h2>
-            <p>Crafting digital experiences.</p>
+        <div class="tile-info">
+          <h3>E-Commerce Redesign</h3>
+          <p>Modernizing the checkout experience.</p>
         </div>
-        <div class="bento-item contact">
-            <h2>Get in Touch</h2>
+      </article>
+
+      <article class="project-tile" data-project="saas" tabindex="0" role="button">
+        <div class="preview">
+          <div class="preview-placeholder">Project Preview 2</div>
         </div>
+        <div class="tile-info">
+          <h3>SaaS Analytics Dashboard</h3>
+          <p>Data visualization for finance teams.</p>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Case study modal -->
+  <div class="modal-overlay" id="caseModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close case study">&times;</button>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-meta">
+        <span id="modalRole"></span>
+        <span id="modalTools"></span>
+      </div>
+      <h4>Overview</h4>
+      <p id="modalOverview"></p>
+      <h4>Challenge</h4>
+      <p id="modalChallenge"></p>
+      <h4>Outcome</h4>
+      <p id="modalOutcome"></p>
     </div>
+  </div>
+
+  <script>
+    const caseStudies = {
+      ecommerce: {
+        title: "E-Commerce Redesign",
+        role: "Role: Lead UX/UI Designer",
+        tools: "Tools: Figma, Maze, Hotjar",
+        overview: "A full redesign of the checkout flow for a mid-sized online retailer, focused on reducing friction and clarifying each step of the purchase.",
+        challenge: "Users were abandoning carts at the payment step. Research showed confusing form validation and too many steps before order confirmation.",
+        outcome: "The streamlined three-step checkout improved completion rates and reduced support tickets about payment errors."
+      },
+      saas: {
+        title: "SaaS Analytics Dashboard",
+        role: "Role: Product Designer",
+        tools: "Tools: Figma, Tableau, Notion",
+        overview: "A dashboard that turns complex financial data into clear, scannable views for finance teams.",
+        challenge: "Teams spent hours exporting spreadsheets to answer routine questions. The existing charts were dense and hard to compare.",
+        outcome: "Teams gained self-serve access to key metrics, cutting report preparation time and making monthly reviews faster."
+      }
+    };
+
+    const modal = document.getElementById("caseModal");
+    const closeBtn = document.getElementById("modalClose");
+    const tiles = document.querySelectorAll(".project-tile");
+    let lastFocused = null;
+
+    function openModal(key) {
+      const data = caseStudies[key];
+      if (!data) return;
+
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalRole").textContent = data.role;
+      document.getElementById("modalTools").textContent = data.tools;
+      document.getElementById("modalOverview").textContent = data.overview;
+      document.getElementById("modalChallenge").textContent = data.challenge;
+      document.getElementById("modalOutcome").textContent = data.outcome;
+
+      lastFocused = document.activeElement;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastFocused) lastFocused.focus();
+    }
+
+    tiles.forEach(tile => {
+      tile.addEventListener("click", () => openModal(tile.dataset.project));
+      tile.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal(tile.dataset.project);
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+  </script>
+
 </body>
 </html>
